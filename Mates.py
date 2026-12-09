@@ -1,39 +1,60 @@
 import numpy as np
 
 
-def my_gauss(A, B):
-    """Resuelve sistema lineal 3x3 A*x = B por eliminacion de Gauss (hardcodeado para 3x3)."""
-    # Copias para no modificar originales
-    A = A.copy().astype(float)
-    B = B.copy().astype(float)
+def mi_column_stack(A, b):
+    n = len(b)
+    M = np.zeros((n, n + 1))      # matriz vacía n × (n+1)
+    M[:, :n] = A                  # bloque izquierdo: los coeficientes
+    M[:, n] = b                   # última columna: el lado derecho
+    return M
+
+def my_gauss(A, b):
+    A = np.array(A, dtype=float)
+    b = np.array(b, dtype=float)
+    n = len(b)
+
+    M = mi_column_stack(A, b)            # matriz aumentada [A | b]
+
+    for k in range(n):
+        fila = M[k] / M[k, k]            # fila pivote normalizada (pivote = 1)
+        M = M - M[:, k:k+1] * fila       # anula la columna k en todas las filas
+        M[k] = fila                      # restauramos la fila pivote
+
+    return M[:, -1]                      # M = [I | x]
+
+# def my_gauss(A, B):
+#     """Resuelve sistema lineal 3x3 A*x = B por eliminacion de Gauss (hardcodeado para 3x3)."""
+#     # Copias para no modificar originales
+#     A = A.copy().astype(float)
+#     B = B.copy().astype(float)
     
-    # --- Eliminacion hacia adelante (hardcodeado para 3x3) ---
-    # Paso 1: eliminar A[1,0] usando fila 0
-    if A[0, 0] != 0.0:
-        factor = A[1, 0] / A[0, 0]
-        A[1, :] = A[1, :] - factor * A[0, :]
-        B[1] = B[1] - factor * B[0]
+#     # --- Eliminacion hacia adelante (hardcodeado para 3x3) ---
+#     # Paso 1: eliminar A[1,0] usando fila 0
+#     if A[0, 0] != 0.0:
+#         factor = A[1, 0] / A[0, 0]
+#         A[1, :] = A[1, :] - factor * A[0, :]
+#         B[1] = B[1] - factor * B[0]
     
-    # Paso 2: eliminar A[2,0] usando fila 0
-    if A[0, 0] != 0.0:
-        factor = A[2, 0] / A[0, 0]
-        A[2, :] = A[2, :] - factor * A[0, :]
-        B[2] = B[2] - factor * B[0]
+#     # Paso 2: eliminar A[2,0] usando fila 0
+#     if A[0, 0] != 0.0:
+#         factor = A[2, 0] / A[0, 0]
+#         A[2, :] = A[2, :] - factor * A[0, :]
+#         B[2] = B[2] - factor * B[0]
     
-    # Paso 3: eliminar A[2,1] usando fila 1
-    if A[1, 1] != 0.0:
-        factor = A[2, 1] / A[1, 1]
-        A[2, :] = A[2, :] - factor * A[1, :]
-        B[2] = B[2] - factor * B[1]
+#     # Paso 3: eliminar A[2,1] usando fila 1
+#     if A[1, 1] != 0.0:
+#         factor = A[2, 1] / A[1, 1]
+#         A[2, :] = A[2, :] - factor * A[1, :]
+#         B[2] = B[2] - factor * B[1]
     
-    # --- Sustitucion hacia atras (hardcodeado para 3x3) ---
-    x = np.zeros(3)
-    x[2] = B[2] / A[2, 2]
-    x[1] = (B[1] - A[1, 2] * x[2]) / A[1, 1]
-    x[0] = (B[0] - A[0, 1] * x[1] - A[0, 2] * x[2]) / A[0, 0]
+#     # --- Sustitucion hacia atras (hardcodeado para 3x3) ---
+#     x = np.zeros(3)
+#     x[2] = B[2] / A[2, 2]
+#     x[1] = (B[1] - A[1, 2] * x[2]) / A[1, 1]
+#     x[0] = (B[0] - A[0, 1] * x[1] - A[0, 2] * x[2]) / A[0, 0]
     
-    print(x)
-    return x
+#     print(x)
+#     return x
 
 
 def my_lstsq_linear(x, y):

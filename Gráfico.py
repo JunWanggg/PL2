@@ -44,6 +44,8 @@ def apartado_1_balance(ax, ax2, params):
     ax.set_ylabel("Fuerza (N)")
     ax.set_title("Apartado 1 - Balance de masas")
     ax.grid(True, alpha=0.3)
+    ax.set_ylim(0, 1.15 * r.max())  # Limite fijo en Y
+    ax.set_xlim(-0.5, 2.5)  # Limite fijo en X
     
     # Linea de reparto uniforme
     uniforme = vector_cargas[0] / 3
@@ -82,6 +84,8 @@ def apartado_2_calibracion(ax, ax2, params):
     ax.set_ylabel("Empuje (kN)")
     ax.set_title("Apartado 2 - Calibracion motor")
     ax.grid(True, alpha=0.3)
+    ax.set_xlim(0, 5.3)  # Limite fijo en X
+    ax.set_ylim(-1, 70)  # Limite fijo en Y
     ax.legend()
     
     reporte = "m = " + str(round(m, 4)) + " kN/V\nc = " + str(round(c, 4)) + " kN\nF(" + str(round(Vq, 2)) + " V) = " + str(round(Fq, 2)) + " kN"
@@ -114,6 +118,9 @@ def apartado_3_perfil(ax, ax2, params):
     ax.set_ylabel("Temperatura (K)")
     ax.set_title("Apartado 3 - Perfil atmosferico")
     ax.grid(True, alpha=0.3)
+    ax.set_xlim(0, 60)  # Limite fijo en X
+    ax.set_ylim(210, 295)  # Limite fijo en Y
+    ax2.set_ylim(0, 19)  # Limite fijo en eje derecho
     ax.legend()
     
     reporte = "T(0) = " + str(round(T[0], 2)) + " K\nT min = " + str(round(T.min(), 2)) + " K\nTropopausa = " + str(round(t[i_trop], 1)) + " s"
@@ -184,6 +191,9 @@ def apartado_4_regimen_transonico(ax, ax2, params):
     ax.set_ylabel("Mach")
     ax.set_title("Apartado 4 - Regimen transonico (mueve slider Mach)")
     ax.grid(True, alpha=0.3)
+    ax.set_xlim(0, 60)  # Limite fijo en X
+    ax.set_ylim(0, max(2.0, mc * 1.3))  # Limite fijo en Y, adapta a Mach critico
+    ax2.set_ylim(210, 295)  # Limite fijo en eje derecho
     ax.legend()
     
     if params.get("imprimir", True):
@@ -223,6 +233,9 @@ def apartado_5_acelerometro(ax, ax2, params):
     ax.set_ylabel("Aceleracion (m/s^2)")
     ax.set_title("Apartado 5 - Acelerometro virtual")
     ax.grid(True, alpha=0.3)
+    ax.set_xlim(0, 60)  # Limite fijo en X
+    ax.set_ylim(-20, 50)  # Limite fijo en Y
+    ax2.set_ylim(0, 850)  # Limite fijo en eje derecho
     ax.legend()
     
     reporte = "dt = " + str(round(dt, 5)) + "s\na_max = " + str(round(a_long[i_max], 2)) + " (" + str(round(a_long[i_max]/g0, 2)) + "g)\nt_max = " + str(round(t[i_max], 2)) + "s\na_min = " + str(round(a_long[i_min], 2)) + " (" + str(round(a_long[i_min]/g0, 2)) + "g)\nt_min = " + str(round(t[i_min], 2)) + "s\na(0) = " + str(round(a_long[0], 2)) + "\na=0 en t=" + str(round(t_vmax, 2))
@@ -249,6 +262,9 @@ def apartado_6_apogeo(ax, ax2, params):
     ax.set_ylabel("Velocidad (m/s)")
     ax.set_title("Apartado 6 - Altitud apogeo")
     ax.grid(True, alpha=0.3)
+    ax.set_xlim(0, 60)  # Limite fijo en X
+    ax.set_ylim(0, 850)  # Limite fijo en Y
+    ax2.set_ylim(0, 18)  # Limite fijo en eje derecho
     ax.legend()
     
     al = -0.02
@@ -305,6 +321,8 @@ def construir_dashboard():
     txt_int = ax_int.text(0.015, 0.92, "", va="top", fontsize=9, transform=ax_int.transAxes)
     
     radio = RadioButtons(ax_radio, ETIQUETAS, active=0)
+    
+    
     sl_mach = Slider(ax_sl_mach, "Mach critico", 0.8, 2.5, valinit=1.2, valstep=0.01)
     sl_volt = Slider(ax_sl_volt, "Voltaje (V)", 0.0, 5.3, valinit=3.0, valstep=0.05)
     
